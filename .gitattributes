@@ -1,4 +1,4 @@
 *.html linguist-generated
 *.gradle.kts linguist-vendored
 schema/library.raml linguist-generated
-src/main/java/org/veupathdb/service/sr/generated/* linguist-generated
+src/main/java/org/veupathdb/service/sr/generated/**/* linguist-generated
