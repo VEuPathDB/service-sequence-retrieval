@@ -3,7 +3,7 @@
 extends: https://raw.githubusercontent.com/VEuPathDB/docs-api-schema/v2.4.0/libraries/base-service.raml
 
 title: Service for sequence retrieval
-version: v1.0.0
+version: 1.0.0
 mediaType: application/json
 
 uses:
@@ -21,8 +21,7 @@ securitySchemes:
           body: error.UnauthorizedError
   header-auth:
     description: Authentication based on a WDK auth cookie.
-    type:
-      x-custom
+    type: x-custom
     describedBy:
       headers:
         Auth_Key:
