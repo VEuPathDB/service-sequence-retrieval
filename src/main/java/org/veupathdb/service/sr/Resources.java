@@ -4,6 +4,7 @@ import org.glassfish.jersey.media.multipart.MultiPartFeature;
 import org.veupathdb.lib.container.jaxrs.config.Options;
 import org.veupathdb.lib.container.jaxrs.server.ContainerResources;
 import org.veupathdb.service.sr.reference.ReferenceDAOFactory;
+import org.veupathdb.service.sr.service.AdminRPC;
 import org.veupathdb.service.sr.service.JobController;
 import org.veupathdb.service.sr.service.SequenceRetrievalAsyncService;
 import org.veupathdb.service.sr.service.SequenceRetrievalService;
@@ -34,7 +35,8 @@ public class Resources extends ContainerResources {
       SequenceRetrievalService.class,
       SequenceRetrievalAsyncService.class,
       MultiPartFeature.class,
-      JobController.class
+      JobController.class,
+      AdminRPC.class
     };
   }
 }
