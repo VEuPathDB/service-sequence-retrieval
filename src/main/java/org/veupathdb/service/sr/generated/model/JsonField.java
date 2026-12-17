@@ -2,11 +2,13 @@ package org.veupathdb.service.sr.generated.model;
 
 public final class JsonField {
   public static final String ALIGNER = "aligner";
+  public static final String ALL = "all";
   public static final String BASES_PER_LINE = "basesPerLine";
   public static final String CONTIG = "contig";
   public static final String CREATED = "created";
   public static final String DEFLINE_FORMAT = "deflineFormat";
   public static final String DEPENDENCIES = "dependencies";
+  public static final String DEPENDENCY = "dependency";
   public static final String END = "end";
   public static final String ERRORS = "errors";
   public static final String FEATURES = "features";
@@ -19,6 +21,7 @@ public final class JsonField {
   public static final String GENE_TREE_OPTIONS = "geneTreeOptions";
   public static final String INFO = "info";
   public static final String JOB_ID = "jobID";
+  public static final String JOB_IDS = "jobIds";
   public static final String MESSAGE = "message";
   public static final String METADATA_URL = "metadataUrl";
   public static final String MSA_OPTIONS = "msaOptions";
