@@ -3,13 +3,13 @@ package org.veupathdb.service.sr.reference;
 import org.gusdb.fgputil.runtime.Environment;
 
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Arrays;
-import java.nio.file.Paths;
-import java.nio.file.Path;
-import java.nio.file.Files;
 
 /*
  * Create ReferenceDAOs as configured for the service
@@ -18,7 +18,7 @@ import java.nio.file.Files;
  * In each web request: ReferenceDAOFactory.get(sequenceType)
  */
 public class ReferenceDAOFactory {
-  
+
   private static final String ALL_REFERENCE_SEQUENCE_NAMES = "ALL_REFERENCE_SEQUENCE_NAMES";
 
   // environment variable suffixes (used for each available sequence type)
@@ -50,7 +50,7 @@ public class ReferenceDAOFactory {
   public static ReferenceDAO daoFromEnvVars(String sequenceName) {
     return new ReferenceDAO(
       new ReferenceSequenceSpec(
-        sequenceName,  
+        sequenceName,
         longVar(sequenceName + SUFFIX_MAX_SEQUENCES_PER_REQUEST),
         longVar(sequenceName + SUFFIX_MAX_TOTAL_BASES_PER_REQUEST),
         booleanVar(sequenceName + SUFFIX_IS_STRANDED)

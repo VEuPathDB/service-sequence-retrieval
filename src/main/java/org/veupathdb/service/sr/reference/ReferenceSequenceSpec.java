@@ -1,13 +1,11 @@
 package org.veupathdb.service.sr.reference;
 
 import htsjdk.samtools.util.Locatable;
+import htsjdk.tribble.annotation.Strand;
 import htsjdk.tribble.bed.BEDFeature;
 import jakarta.ws.rs.BadRequestException;
 
 import java.util.Collection;
-import java.util.Optional;
-
-import htsjdk.tribble.annotation.Strand;
 
 public class ReferenceSequenceSpec {
 

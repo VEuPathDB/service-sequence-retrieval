@@ -8,63 +8,63 @@ import java.util.List;
     as = SequencePostRequestImpl.class
 )
 public interface SequencePostRequest {
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   List<Feature> getFeatures();
 
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   void setFeatures(List<Feature> features);
 
   @JsonProperty(
-      value = "deflineFormat",
+      value = JsonField.DEFLINE_FORMAT,
       defaultValue = "REGIONONLY"
   )
   DeflineFormat getDeflineFormat();
 
   @JsonProperty(
-      value = "deflineFormat",
+      value = JsonField.DEFLINE_FORMAT,
       defaultValue = "REGIONONLY"
   )
   void setDeflineFormat(DeflineFormat deflineFormat);
 
   @JsonProperty(
-      value = "basesPerLine",
+      value = JsonField.BASES_PER_LINE,
       defaultValue = "60"
   )
   Integer getBasesPerLine();
 
   @JsonProperty(
-      value = "basesPerLine",
+      value = JsonField.BASES_PER_LINE,
       defaultValue = "60"
   )
   void setBasesPerLine(Integer basesPerLine);
 
   @JsonProperty(
-      value = "percentActg",
+      value = JsonField.PERCENT_ACTG,
       defaultValue = "0"
   )
   Integer getPercentActg();
 
   @JsonProperty(
-      value = "percentActg",
+      value = JsonField.PERCENT_ACTG,
       defaultValue = "0"
   )
   void setPercentActg(Integer percentActg);
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   PostProcessType getPostProcess();
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   void setPostProcess(PostProcessType postProcess);
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   MsaOptions getMsaOptions();
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   void setMsaOptions(MsaOptions msaOptions);
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   GeneTreeOptions getGeneTreeOptions();
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   void setGeneTreeOptions(GeneTreeOptions geneTreeOptions);
 }

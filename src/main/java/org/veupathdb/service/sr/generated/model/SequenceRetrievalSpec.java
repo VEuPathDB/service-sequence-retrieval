@@ -8,81 +8,81 @@ import java.util.List;
     as = SequenceRetrievalSpecImpl.class
 )
 public interface SequenceRetrievalSpec {
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   List<Feature> getFeatures();
 
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   void setFeatures(List<Feature> features);
 
-  @JsonProperty("featuresStr")
+  @JsonProperty(JsonField.FEATURES_STR)
   String getFeaturesStr();
 
-  @JsonProperty("featuresStr")
+  @JsonProperty(JsonField.FEATURES_STR)
   void setFeaturesStr(String featuresStr);
 
-  @JsonProperty("featuresUrl")
+  @JsonProperty(JsonField.FEATURES_URL)
   String getFeaturesUrl();
 
-  @JsonProperty("featuresUrl")
+  @JsonProperty(JsonField.FEATURES_URL)
   void setFeaturesUrl(String featuresUrl);
 
-  @JsonProperty("fileFormat")
+  @JsonProperty(JsonField.FILE_FORMAT)
   SupportedFileFormat getFileFormat();
 
-  @JsonProperty("fileFormat")
+  @JsonProperty(JsonField.FILE_FORMAT)
   void setFileFormat(SupportedFileFormat fileFormat);
 
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   UploadMethod getUploadMethod();
 
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   void setUploadMethod(UploadMethod uploadMethod);
 
-  @JsonProperty("startOffset")
+  @JsonProperty(JsonField.START_OFFSET)
   StartOffset getStartOffset();
 
-  @JsonProperty("startOffset")
+  @JsonProperty(JsonField.START_OFFSET)
   void setStartOffset(StartOffset startOffset);
 
-  @JsonProperty("deflineFormat")
+  @JsonProperty(JsonField.DEFLINE_FORMAT)
   DeflineFormat getDeflineFormat();
 
-  @JsonProperty("deflineFormat")
+  @JsonProperty(JsonField.DEFLINE_FORMAT)
   void setDeflineFormat(DeflineFormat deflineFormat);
 
-  @JsonProperty("basesPerLine")
+  @JsonProperty(JsonField.BASES_PER_LINE)
   Integer getBasesPerLine();
 
-  @JsonProperty("basesPerLine")
+  @JsonProperty(JsonField.BASES_PER_LINE)
   void setBasesPerLine(Integer basesPerLine);
 
-  @JsonProperty("percentActg")
+  @JsonProperty(JsonField.PERCENT_ACTG)
   Integer getPercentActg();
 
-  @JsonProperty("percentActg")
+  @JsonProperty(JsonField.PERCENT_ACTG)
   void setPercentActg(Integer percentActg);
 
-  @JsonProperty("sequenceType")
+  @JsonProperty(JsonField.SEQUENCE_TYPE)
   String getSequenceType();
 
-  @JsonProperty("sequenceType")
+  @JsonProperty(JsonField.SEQUENCE_TYPE)
   void setSequenceType(String sequenceType);
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   PostProcessType getPostProcess();
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   void setPostProcess(PostProcessType postProcess);
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   MsaOptions getMsaOptions();
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   void setMsaOptions(MsaOptions msaOptions);
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   GeneTreeOptions getGeneTreeOptions();
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   void setGeneTreeOptions(GeneTreeOptions geneTreeOptions);
 }

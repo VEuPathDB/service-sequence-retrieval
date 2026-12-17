@@ -1,6 +1,7 @@
 package org.veupathdb.service.sr.postprocess.msa;
 
 import htsjdk.tribble.bed.BEDFeature;
+import jakarta.ws.rs.BadRequestException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.gusdb.fgputil.FormatUtil;
@@ -8,25 +9,15 @@ import org.veupathdb.service.sr.SrtServiceOptions;
 import org.veupathdb.service.sr.generated.model.MsaAligner;
 import org.veupathdb.service.sr.generated.model.MsaFormat;
 import org.veupathdb.service.sr.generated.model.MsaOptions;
-import org.veupathdb.service.sr.postprocess.ClustaloExecutor;
-import org.veupathdb.service.sr.postprocess.MafftExecutor;
-import org.veupathdb.service.sr.postprocess.PostProcessResult;
-import org.veupathdb.service.sr.postprocess.PostProcessor;
-import org.veupathdb.service.sr.postprocess.ProcessingContext;
-import org.veupathdb.service.sr.postprocess.SequenceStats;
+import org.veupathdb.service.sr.postprocess.*;
 
-import jakarta.ws.rs.BadRequestException;
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Unified post-processor for multiple sequence alignment.

@@ -11,22 +11,22 @@ import java.util.Map;
     as = SequencesAsyncSequenceTypeFileFormatPostMultipartFormDataImpl.class
 )
 public interface SequencesAsyncSequenceTypeFileFormatPostMultipartFormData {
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   UploadMethod getUploadMethod();
 
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   void setUploadMethod(UploadMethod uploadMethod);
 
-  @JsonProperty("url")
+  @JsonProperty(JsonField.URL)
   String getUrl();
 
-  @JsonProperty("url")
+  @JsonProperty(JsonField.URL)
   void setUrl(String url);
 
-  @JsonProperty("file")
+  @JsonProperty(JsonField.FILE)
   File getFile();
 
-  @JsonProperty("file")
+  @JsonProperty(JsonField.FILE)
   void setFile(File file);
 
   @JsonAnyGetter

@@ -8,13 +8,13 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 )
 public interface GeneTreeOptions {
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "newick"
   )
   GeneTreeFormat getFormat();
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "newick"
   )
   void setFormat(GeneTreeFormat format);

@@ -5,12 +5,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.veupathdb.service.sr.SrtServiceOptions;
 import org.veupathdb.service.sr.generated.model.GeneTreeOptions;
-import org.veupathdb.service.sr.postprocess.FastTreeExecutor;
-import org.veupathdb.service.sr.postprocess.MafftExecutor;
-import org.veupathdb.service.sr.postprocess.PostProcessResult;
-import org.veupathdb.service.sr.postprocess.PostProcessor;
-import org.veupathdb.service.sr.postprocess.ProcessingContext;
-import org.veupathdb.service.sr.postprocess.SequenceStats;
+import org.veupathdb.service.sr.postprocess.*;
 
 import java.io.File;
 import java.io.IOException;

@@ -16,48 +16,48 @@ import java.util.List;
     "geneTreeOptions"
 })
 public class SequencePostRequestImpl implements SequencePostRequest {
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   private List<Feature> features;
 
   @JsonProperty(
-      value = "deflineFormat",
+      value = JsonField.DEFLINE_FORMAT,
       defaultValue = "REGIONONLY"
   )
   private DeflineFormat deflineFormat;
 
   @JsonProperty(
-      value = "basesPerLine",
+      value = JsonField.BASES_PER_LINE,
       defaultValue = "60"
   )
   private Integer basesPerLine;
 
   @JsonProperty(
-      value = "percentActg",
+      value = JsonField.PERCENT_ACTG,
       defaultValue = "0"
   )
   private Integer percentActg;
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   private PostProcessType postProcess;
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   private MsaOptions msaOptions;
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   private GeneTreeOptions geneTreeOptions;
 
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   public List<Feature> getFeatures() {
     return this.features;
   }
 
-  @JsonProperty("features")
+  @JsonProperty(JsonField.FEATURES)
   public void setFeatures(List<Feature> features) {
     this.features = features;
   }
 
   @JsonProperty(
-      value = "deflineFormat",
+      value = JsonField.DEFLINE_FORMAT,
       defaultValue = "REGIONONLY"
   )
   public DeflineFormat getDeflineFormat() {
@@ -65,7 +65,7 @@ public class SequencePostRequestImpl implements SequencePostRequest {
   }
 
   @JsonProperty(
-      value = "deflineFormat",
+      value = JsonField.DEFLINE_FORMAT,
       defaultValue = "REGIONONLY"
   )
   public void setDeflineFormat(DeflineFormat deflineFormat) {
@@ -73,7 +73,7 @@ public class SequencePostRequestImpl implements SequencePostRequest {
   }
 
   @JsonProperty(
-      value = "basesPerLine",
+      value = JsonField.BASES_PER_LINE,
       defaultValue = "60"
   )
   public Integer getBasesPerLine() {
@@ -81,7 +81,7 @@ public class SequencePostRequestImpl implements SequencePostRequest {
   }
 
   @JsonProperty(
-      value = "basesPerLine",
+      value = JsonField.BASES_PER_LINE,
       defaultValue = "60"
   )
   public void setBasesPerLine(Integer basesPerLine) {
@@ -89,7 +89,7 @@ public class SequencePostRequestImpl implements SequencePostRequest {
   }
 
   @JsonProperty(
-      value = "percentActg",
+      value = JsonField.PERCENT_ACTG,
       defaultValue = "0"
   )
   public Integer getPercentActg() {
@@ -97,39 +97,39 @@ public class SequencePostRequestImpl implements SequencePostRequest {
   }
 
   @JsonProperty(
-      value = "percentActg",
+      value = JsonField.PERCENT_ACTG,
       defaultValue = "0"
   )
   public void setPercentActg(Integer percentActg) {
     this.percentActg = percentActg;
   }
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   public PostProcessType getPostProcess() {
     return this.postProcess;
   }
 
-  @JsonProperty("postProcess")
+  @JsonProperty(JsonField.POST_PROCESS)
   public void setPostProcess(PostProcessType postProcess) {
     this.postProcess = postProcess;
   }
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   public MsaOptions getMsaOptions() {
     return this.msaOptions;
   }
 
-  @JsonProperty("msaOptions")
+  @JsonProperty(JsonField.MSA_OPTIONS)
   public void setMsaOptions(MsaOptions msaOptions) {
     this.msaOptions = msaOptions;
   }
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   public GeneTreeOptions getGeneTreeOptions() {
     return this.geneTreeOptions;
   }
 
-  @JsonProperty("geneTreeOptions")
+  @JsonProperty(JsonField.GENE_TREE_OPTIONS)
   public void setGeneTreeOptions(GeneTreeOptions geneTreeOptions) {
     this.geneTreeOptions = geneTreeOptions;
   }

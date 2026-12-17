@@ -1,5 +1,6 @@
 package org.veupathdb.service.sr.async;
 
+import htsjdk.tribble.bed.BEDFeature;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.NotNull;
@@ -8,26 +9,23 @@ import org.veupathdb.lib.compute.platform.job.JobExecutor;
 import org.veupathdb.lib.compute.platform.job.JobResult;
 import org.veupathdb.lib.jackson.Json;
 import org.veupathdb.service.sr.SrtServiceOptions;
+import org.veupathdb.service.sr.generated.model.DeflineFormat;
+import org.veupathdb.service.sr.generated.model.SequenceRetrievalSpec;
+import org.veupathdb.service.sr.generated.model.SequenceRetrievalSpecImpl;
 import org.veupathdb.service.sr.postprocess.PostProcessResult;
 import org.veupathdb.service.sr.postprocess.PostProcessor;
 import org.veupathdb.service.sr.postprocess.PostProcessorFactory;
 import org.veupathdb.service.sr.postprocess.ProcessingContext;
-import org.veupathdb.service.sr.util.FeatureAdapter;
 import org.veupathdb.service.sr.reference.ReferenceDAOFactory;
-import org.veupathdb.service.sr.generated.model.SequenceRetrievalSpec;
-import org.veupathdb.service.sr.generated.model.SequenceRetrievalSpecImpl;
+import org.veupathdb.service.sr.util.FeatureAdapter;
 
 import java.io.*;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.net.URL;
-
-import htsjdk.tribble.bed.BEDFeature;
-import org.veupathdb.service.sr.generated.model.DeflineFormat;
 
 public class WriteFeaturesJob implements JobExecutor {
 

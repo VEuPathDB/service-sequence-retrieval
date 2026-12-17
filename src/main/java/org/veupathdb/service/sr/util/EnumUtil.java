@@ -1,7 +1,5 @@
 package org.veupathdb.service.sr.util;
 
-import jakarta.ws.rs.NotFoundException;
-
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.Collectors;

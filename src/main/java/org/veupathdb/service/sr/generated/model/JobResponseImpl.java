@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import java.util.Date;
+import java.time.OffsetDateTime;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -17,102 +17,81 @@ import java.util.Date;
     "finished"
 })
 public class JobResponseImpl implements JobResponse {
-  @JsonProperty("jobID")
+  @JsonProperty(JsonField.JOB_ID)
   private String jobID;
 
-  @JsonProperty("status")
+  @JsonProperty(JsonField.STATUS)
   private JobStatus status;
 
-  @JsonProperty("queuePosition")
+  @JsonProperty(JsonField.QUEUE_POSITION)
   private Integer queuePosition;
 
-  @JsonProperty("created")
-  @JsonFormat(
-      shape = JsonFormat.Shape.STRING,
-      pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
-  )
-  @JsonDeserialize(
-      using = TimestampDeserializer.class
-  )
-  private Date created;
+  @JsonProperty(JsonField.CREATED)
+  private OffsetDateTime created;
 
-  @JsonFormat(
-      shape = JsonFormat.Shape.STRING,
-      pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
-  )
-  @JsonDeserialize(
-      using = TimestampDeserializer.class
-  )
-  @JsonProperty("started")
-  private Date started;
+  @JsonProperty(JsonField.STARTED)
+  private OffsetDateTime started;
 
-  @JsonProperty("finished")
-  @JsonFormat(
-      shape = JsonFormat.Shape.STRING,
-      pattern = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
-  )
-  @JsonDeserialize(
-      using = TimestampDeserializer.class
-  )
-  private Date finished;
+  @JsonProperty(JsonField.FINISHED)
+  private OffsetDateTime finished;
 
-  @JsonProperty("jobID")
+  @JsonProperty(JsonField.JOB_ID)
   public String getJobID() {
     return this.jobID;
   }
 
-  @JsonProperty("jobID")
+  @JsonProperty(JsonField.JOB_ID)
   public void setJobID(String jobID) {
     this.jobID = jobID;
   }
 
-  @JsonProperty("status")
+  @JsonProperty(JsonField.STATUS)
   public JobStatus getStatus() {
     return this.status;
   }
 
-  @JsonProperty("status")
+  @JsonProperty(JsonField.STATUS)
   public void setStatus(JobStatus status) {
     this.status = status;
   }
 
-  @JsonProperty("queuePosition")
+  @JsonProperty(JsonField.QUEUE_POSITION)
   public Integer getQueuePosition() {
     return this.queuePosition;
   }
 
-  @JsonProperty("queuePosition")
+  @JsonProperty(JsonField.QUEUE_POSITION)
   public void setQueuePosition(Integer queuePosition) {
     this.queuePosition = queuePosition;
   }
 
-  @JsonProperty("created")
-  public Date getCreated() {
+  @JsonProperty(JsonField.CREATED)
+  public OffsetDateTime getCreated() {
     return this.created;
   }
 
-  @JsonProperty("created")
-  public void setCreated(Date created) {
+  @JsonProperty(JsonField.CREATED)
+  public void setCreated(OffsetDateTime created) {
     this.created = created;
   }
 
-  @JsonProperty("started")
-  public Date getStarted() {
+  @JsonProperty(JsonField.STARTED)
+  public OffsetDateTime getStarted() {
     return this.started;
   }
 
-  @JsonProperty("started")
-  public void setStarted(Date started) {
+  @JsonProperty(JsonField.STARTED)
+  public void setStarted(OffsetDateTime started) {
     this.started = started;
   }
 
-  @JsonProperty("finished")
-  public Date getFinished() {
+  @JsonProperty(JsonField.FINISHED)
+  public OffsetDateTime getFinished() {
     return this.finished;
   }
 
-  @JsonProperty("finished")
-  public void setFinished(Date finished) {
+  @JsonProperty(JsonField.FINISHED)
+  public void setFinished(OffsetDateTime finished) {
     this.finished = finished;
   }
 }

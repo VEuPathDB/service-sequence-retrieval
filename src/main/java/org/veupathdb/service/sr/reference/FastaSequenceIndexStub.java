@@ -1,13 +1,13 @@
 package org.veupathdb.service.sr.reference;
 
-import java.nio.file.Path;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Properties;
-import java.util.function.Function;
 import htsjdk.samtools.reference.FastaSequenceIndex;
 import htsjdk.samtools.reference.FastaSequenceIndexEntry;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.function.Function;
 
 /*
  * An adapter converting a contig -> entry function to an index object

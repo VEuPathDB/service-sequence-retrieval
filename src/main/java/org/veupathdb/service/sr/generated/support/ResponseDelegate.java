@@ -16,16 +16,16 @@ import jakarta.ws.rs.core.NewCookie;
 import jakarta.ws.rs.core.Response;
 
 public class ResponseDelegate extends Response {
-  private final Response delegate;
+  public final Response delegate;
 
-  private final Object entity;
+  public final Object entity;
 
-  protected ResponseDelegate(Response delegate, Object entity) {
+  public ResponseDelegate(Response delegate, Object entity) {
     this.delegate = delegate;
     this.entity = entity;
   }
 
-  protected ResponseDelegate(Response delegate) {
+  public ResponseDelegate(Response delegate) {
     this(delegate, null);
   }
 
@@ -60,8 +60,13 @@ public class ResponseDelegate extends Response {
   }
 
   @Override
-  public MultivaluedMap<String, Object> getHeaders() {
-    return this.delegate.getHeaders();
+  public int getStatus() {
+    return this.delegate.getStatus();
+  }
+
+  @Override
+  public MultivaluedMap<String, Object> getMetadata() {
+    return this.delegate.getMetadata();
   }
 
   @Override
@@ -69,33 +74,8 @@ public class ResponseDelegate extends Response {
     return this.entity;}
 
   @Override
-  public int getStatus() {
-    return this.delegate.getStatus();
-  }
-
-  @Override
   public Response.StatusType getStatusInfo() {
     return this.delegate.getStatusInfo();
-  }
-
-  @Override
-  public <T> T readEntity(GenericType<T> p0, Annotation[] p1) {
-    return this.delegate.readEntity(p0,p1);
-  }
-
-  @Override
-  public <T> T readEntity(Class<T> p0, Annotation[] p1) {
-    return this.delegate.readEntity(p0,p1);
-  }
-
-  @Override
-  public <T> T readEntity(GenericType<T> p0) {
-    return this.delegate.readEntity(p0);
-  }
-
-  @Override
-  public <T> T readEntity(Class<T> p0) {
-    return this.delegate.readEntity(p0);
   }
 
   @Override
@@ -149,11 +129,6 @@ public class ResponseDelegate extends Response {
   }
 
   @Override
-  public MultivaluedMap<String, Object> getMetadata() {
-    return this.delegate.getMetadata();
-  }
-
-  @Override
   public MultivaluedMap<String, String> getStringHeaders() {
     return this.delegate.getStringHeaders();
   }
@@ -161,6 +136,31 @@ public class ResponseDelegate extends Response {
   @Override
   public String getHeaderString(String p0) {
     return this.delegate.getHeaderString(p0);
+  }
+
+  @Override
+  public <T> T readEntity(GenericType<T> p0, Annotation[] p1) {
+    return this.delegate.readEntity(p0,p1);
+  }
+
+  @Override
+  public <T> T readEntity(Class<T> p0, Annotation[] p1) {
+    return this.delegate.readEntity(p0,p1);
+  }
+
+  @Override
+  public <T> T readEntity(GenericType<T> p0) {
+    return this.delegate.readEntity(p0);
+  }
+
+  @Override
+  public <T> T readEntity(Class<T> p0) {
+    return this.delegate.readEntity(p0);
+  }
+
+  @Override
+  public MultivaluedMap<String, Object> getHeaders() {
+    return this.delegate.getHeaders();
   }
 
   public static class HeaderBuilderBase {

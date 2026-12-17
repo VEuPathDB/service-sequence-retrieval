@@ -18,6 +18,14 @@ import org.veupathdb.service.sr.generated.support.ResponseDelegate;
 
 @Path("/sequences-async/{sequenceType}")
 public interface SequencesAsyncSequenceType {
+  String ROOT_PATH = "/sequences-async/{sequenceType}";
+
+  String FILE_FORMAT_PATH = ROOT_PATH + "/{fileFormat}";
+
+  String SEQUENCE_TYPE_VAR = "{sequenceType}";
+
+  String FILE_FORMAT_VAR = "{fileFormat}";
+
   @POST
   @Produces("application/json")
   @Consumes("application/json")
@@ -36,12 +44,16 @@ public interface SequencesAsyncSequenceType {
       SequencesAsyncSequenceTypeFileFormatPostMultipartFormData entity);
 
   class PostSequencesAsyncBySequenceTypeResponse extends ResponseDelegate {
-    private PostSequencesAsyncBySequenceTypeResponse(Response response, Object entity) {
+    public PostSequencesAsyncBySequenceTypeResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private PostSequencesAsyncBySequenceTypeResponse(Response response) {
+    public PostSequencesAsyncBySequenceTypeResponse(Response response) {
       super(response);
+    }
+
+    public PostSequencesAsyncBySequenceTypeResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static PostSequencesAsyncBySequenceTypeResponse respond200WithApplicationJson(
@@ -60,13 +72,17 @@ public interface SequencesAsyncSequenceType {
   }
 
   class PostSequencesAsyncBySequenceTypeAndFileFormatResponse extends ResponseDelegate {
-    private PostSequencesAsyncBySequenceTypeAndFileFormatResponse(Response response,
+    public PostSequencesAsyncBySequenceTypeAndFileFormatResponse(Response response,
         Object entity) {
       super(response, entity);
     }
 
-    private PostSequencesAsyncBySequenceTypeAndFileFormatResponse(Response response) {
+    public PostSequencesAsyncBySequenceTypeAndFileFormatResponse(Response response) {
       super(response);
+    }
+
+    public PostSequencesAsyncBySequenceTypeAndFileFormatResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static PostSequencesAsyncBySequenceTypeAndFileFormatResponse respond200WithApplicationJson(

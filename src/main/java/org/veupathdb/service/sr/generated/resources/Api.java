@@ -8,17 +8,23 @@ import org.veupathdb.service.sr.generated.support.ResponseDelegate;
 
 @Path("/api")
 public interface Api {
+  String ROOT_PATH = "/api";
+
   @GET
   @Produces("text/html")
   GetApiResponse getApi();
 
   class GetApiResponse extends ResponseDelegate {
-    private GetApiResponse(Response response, Object entity) {
+    public GetApiResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private GetApiResponse(Response response) {
+    public GetApiResponse(Response response) {
       super(response);
+    }
+
+    public GetApiResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static GetApiResponse respond200WithTextHtml(Object entity) {

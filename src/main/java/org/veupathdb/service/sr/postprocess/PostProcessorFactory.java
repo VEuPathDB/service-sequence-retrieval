@@ -1,7 +1,9 @@
 package org.veupathdb.service.sr.postprocess;
 
 import org.veupathdb.service.sr.SrtServiceOptions;
-import org.veupathdb.service.sr.generated.model.*;
+import org.veupathdb.service.sr.generated.model.GeneTreeOptions;
+import org.veupathdb.service.sr.generated.model.MsaOptions;
+import org.veupathdb.service.sr.generated.model.PostProcessType;
 import org.veupathdb.service.sr.postprocess.genetree.GeneTreeProcessor;
 import org.veupathdb.service.sr.postprocess.msa.MsaProcessor;
 

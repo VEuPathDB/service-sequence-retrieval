@@ -1,0 +1,41 @@
+[versions]
+jersey = '4.0.3'
+junit = '6.1.3'
+log4j = '2.26.1'
+mockito = '5.25.0'
+
+[plugins]
+vpdb-gradle = { id = 'org.veupathdb.lib.gradle.container.container-utils', version = '6.4.2' }
+shadow = { id = "com.gradleup.shadow", version = "9.6.1" }
+
+
+[libraries]
+samtools = { group = 'com.github.samtools', name = 'htsjdk', version = '2.24.1' }
+fgputil = { group = 'org.gusdb', name = 'fgputil-core', version = '3.2.8-jakarta' }
+
+vpdb-jaxrs-core = { group = 'org.veupathdb.lib', name = 'jaxrs-container-core', version = '10.0.3' }
+vpdb-compute = { group = 'org.veupathdb.lib', name = 'compute-platform', version = '1.8.6' }
+vpdb-hashid = { group = 'org.veupathdb.lib', name = 'hash-id', version = '1.1.0' }
+vpdb-minio = { group = 'org.veupathdb.lib.s3', name = 's34k-minio', version = '0.7.2+s34k-0.11.0' }
+vpdb-json = { group = 'org.veupathdb.lib', name = 'jackson-singleton', version = '3.0.0' }
+
+jersey-server = { group = 'org.glassfish.jersey.core', name = 'jersey-server', version.ref = 'jersey' }
+jersey-media-json = { group = 'org.glassfish.jersey.media', name = 'jersey-media-json-jackson', version.ref = 'jersey' }
+jersey-media-multipart = { group = 'org.glassfish.jersey.media', name = 'jersey-media-multipart', version.ref = 'jersey' }
+
+sqlite = { group = 'org.xerial', name = 'sqlite-jdbc', version = '3.41.2.2' }
+
+picocli = { group = 'info.picocli', name = 'picocli', version = '4.7.7' }
+
+logging-slf4j = { group = 'org.slf4j', name = 'slf4j-api', version = '2.0.20' }
+logging-log4j-core = { group = 'org.apache.logging.log4j', name = 'log4j-core', version.ref = 'log4j' }
+logging-log4j-slf4j = { group = 'org.apache.logging.log4j', name = 'log4j-slf4j-impl', version.ref = 'log4j' }
+
+test-junit-api = { group = 'org.junit.jupiter', name = 'junit-jupiter-api', version.ref = 'junit' }
+test-junit-engine = { group = 'org.junit.jupiter', name = 'junit-jupiter-engine', version.ref = 'junit' }
+test-mockito-core = { group = 'org.mockito', name = 'mockito-core', version.ref = 'mockito' }
+
+[bundles]
+jersey = [ 'jersey-server', 'jersey-media-json', 'jersey-media-multipart' ]
+logging = [ 'logging-slf4j', 'logging-log4j-core' ]
+testing = [ 'test-junit-api', 'test-mockito-core' ]

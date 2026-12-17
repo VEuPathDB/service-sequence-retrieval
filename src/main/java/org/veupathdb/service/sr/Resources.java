@@ -3,11 +3,10 @@ package org.veupathdb.service.sr;
 import org.glassfish.jersey.media.multipart.MultiPartFeature;
 import org.veupathdb.lib.container.jaxrs.config.Options;
 import org.veupathdb.lib.container.jaxrs.server.ContainerResources;
-import org.veupathdb.service.sr.service.SequenceRetrievalService;
-import org.veupathdb.service.sr.service.SequenceRetrievalAsyncService;
-import org.veupathdb.service.sr.service.Controller;
-import org.veupathdb.service.sr.service.JobController;
 import org.veupathdb.service.sr.reference.ReferenceDAOFactory;
+import org.veupathdb.service.sr.service.JobController;
+import org.veupathdb.service.sr.service.SequenceRetrievalAsyncService;
+import org.veupathdb.service.sr.service.SequenceRetrievalService;
 
 /**
  * Service Resource Registration.

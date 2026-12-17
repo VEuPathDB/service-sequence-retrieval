@@ -15,6 +15,18 @@ import org.veupathdb.service.sr.generated.support.ResponseDelegate;
 
 @Path("/jobs")
 public interface Jobs {
+  String ROOT_PATH = "/jobs";
+
+  String JOB_ID_PATH = ROOT_PATH + "/{job-id}";
+
+  String JOB_ID_FILES_PATH = ROOT_PATH + "/{job-id}/files";
+
+  String JOB_ID_FILES_FILE_NAME_PATH = ROOT_PATH + "/{job-id}/files/{file-name}";
+
+  String FILE_NAME_VAR = "{file-name}";
+
+  String JOB_ID_VAR = "{job-id}";
+
   @GET
   @Path("/{job-id}")
   @Produces("application/json")
@@ -35,12 +47,16 @@ public interface Jobs {
       @PathParam("job-id") String jobId, @PathParam("file-name") String fileName);
 
   class GetJobsByJobIdResponse extends ResponseDelegate {
-    private GetJobsByJobIdResponse(Response response, Object entity) {
+    public GetJobsByJobIdResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private GetJobsByJobIdResponse(Response response) {
+    public GetJobsByJobIdResponse(Response response) {
       super(response);
+    }
+
+    public GetJobsByJobIdResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static GetJobsByJobIdResponse respond200WithApplicationJson(JobResponse entity) {
@@ -63,12 +79,16 @@ public interface Jobs {
   }
 
   class GetJobsFilesByJobIdResponse extends ResponseDelegate {
-    private GetJobsFilesByJobIdResponse(Response response, Object entity) {
+    public GetJobsFilesByJobIdResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private GetJobsFilesByJobIdResponse(Response response) {
+    public GetJobsFilesByJobIdResponse(Response response) {
       super(response);
+    }
+
+    public GetJobsFilesByJobIdResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static GetJobsFilesByJobIdResponse respond200WithApplicationJson(List<String> entity) {
@@ -98,12 +118,16 @@ public interface Jobs {
   }
 
   class GetJobsFilesByJobIdAndFileNameResponse extends ResponseDelegate {
-    private GetJobsFilesByJobIdAndFileNameResponse(Response response, Object entity) {
+    public GetJobsFilesByJobIdAndFileNameResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private GetJobsFilesByJobIdAndFileNameResponse(Response response) {
+    public GetJobsFilesByJobIdAndFileNameResponse(Response response) {
       super(response);
+    }
+
+    public GetJobsFilesByJobIdAndFileNameResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static HeadersFor200 headersFor200() {

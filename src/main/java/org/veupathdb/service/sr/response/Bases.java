@@ -1,10 +1,10 @@
 package org.veupathdb.service.sr.response;
 
-import htsjdk.tribble.bed.BEDFeature;
-import htsjdk.tribble.annotation.Strand;
-import htsjdk.samtools.reference.ReferenceSequence;
 import htsjdk.samtools.reference.IndexedFastaSequenceFile;
+import htsjdk.samtools.reference.ReferenceSequence;
 import htsjdk.samtools.util.SequenceUtil;
+import htsjdk.tribble.annotation.Strand;
+import htsjdk.tribble.bed.BEDFeature;
 import htsjdk.tribble.bed.FullBEDFeature;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

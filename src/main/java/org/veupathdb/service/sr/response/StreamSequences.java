@@ -1,6 +1,7 @@
 package org.veupathdb.service.sr.response;
 
 import htsjdk.samtools.reference.IndexedFastaSequenceFile;
+import htsjdk.tribble.bed.BEDFeature;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.veupathdb.service.sr.generated.model.DeflineFormat;
@@ -8,13 +9,10 @@ import org.veupathdb.service.sr.generated.model.DeflineFormat;
 import java.io.BufferedOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-
-import htsjdk.tribble.bed.BEDFeature;
-
-import java.nio.charset.Charset;
 
 public class StreamSequences {
   private static final Logger LOG = LogManager.getLogger(StreamSequences.class);

@@ -16,44 +16,44 @@ import java.util.Map;
     "file"
 })
 public class SequencesSequenceTypeFileFormatPostMultipartFormDataImpl implements SequencesSequenceTypeFileFormatPostMultipartFormData {
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   private UploadMethod uploadMethod;
 
-  @JsonProperty("url")
+  @JsonProperty(JsonField.URL)
   private String url;
 
-  @JsonProperty("file")
+  @JsonProperty(JsonField.FILE)
   private File file;
 
   @JsonIgnore
   private Map<String, Object> additionalProperties = new ExcludingMap();
 
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   public UploadMethod getUploadMethod() {
     return this.uploadMethod;
   }
 
-  @JsonProperty("uploadMethod")
+  @JsonProperty(JsonField.UPLOAD_METHOD)
   public void setUploadMethod(UploadMethod uploadMethod) {
     this.uploadMethod = uploadMethod;
   }
 
-  @JsonProperty("url")
+  @JsonProperty(JsonField.URL)
   public String getUrl() {
     return this.url;
   }
 
-  @JsonProperty("url")
+  @JsonProperty(JsonField.URL)
   public void setUrl(String url) {
     this.url = url;
   }
 
-  @JsonProperty("file")
+  @JsonProperty(JsonField.FILE)
   public File getFile() {
     return this.file;
   }
 
-  @JsonProperty("file")
+  @JsonProperty(JsonField.FILE)
   public void setFile(File file) {
     this.file = file;
   }

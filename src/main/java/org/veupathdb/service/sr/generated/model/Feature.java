@@ -7,38 +7,38 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
     as = FeatureImpl.class
 )
 public interface Feature {
-  @JsonProperty("contig")
+  @JsonProperty(JsonField.CONTIG)
   String getContig();
 
-  @JsonProperty("contig")
+  @JsonProperty(JsonField.CONTIG)
   void setContig(String contig);
 
-  @JsonProperty("start")
+  @JsonProperty(JsonField.START)
   Integer getStart();
 
-  @JsonProperty("start")
+  @JsonProperty(JsonField.START)
   void setStart(Integer start);
 
-  @JsonProperty("end")
+  @JsonProperty(JsonField.END)
   Integer getEnd();
 
-  @JsonProperty("end")
+  @JsonProperty(JsonField.END)
   void setEnd(Integer end);
 
-  @JsonProperty("query")
+  @JsonProperty(JsonField.QUERY)
   String getQuery();
 
-  @JsonProperty("query")
+  @JsonProperty(JsonField.QUERY)
   void setQuery(String query);
 
   @JsonProperty(
-      value = "strand",
+      value = JsonField.STRAND,
       defaultValue = "NONE"
   )
   Strand getStrand();
 
   @JsonProperty(
-      value = "strand",
+      value = JsonField.STRAND,
       defaultValue = "NONE"
   )
   void setStrand(Strand strand);

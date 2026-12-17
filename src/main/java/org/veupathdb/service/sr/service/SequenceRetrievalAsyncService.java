@@ -2,29 +2,16 @@ package org.veupathdb.service.sr.service;
 
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.NotFoundException;
-import org.glassfish.jersey.media.multipart.FormDataContentDisposition;
-import org.veupathdb.service.sr.generated.model.*;
-import org.veupathdb.service.sr.generated.resources.SequencesAsyncSequenceType;
-import org.veupathdb.service.sr.util.*;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.FileInputStream;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.File;
-import java.lang.StringBuilder;
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import java.net.URL;
-
-import org.veupathdb.service.sr.generated.model.JobResponse;
 import org.veupathdb.lib.compute.platform.AsyncPlatform;
 import org.veupathdb.lib.compute.platform.job.JobSubmission;
 import org.veupathdb.lib.hash_id.HashID;
 import org.veupathdb.lib.jackson.Json;
-import org.veupathdb.service.sr.generated.model.JobResponse;
+import org.veupathdb.service.sr.generated.model.*;
+import org.veupathdb.service.sr.generated.resources.SequencesAsyncSequenceType;
+import org.veupathdb.service.sr.util.EnumUtil;
+
+import java.io.*;
+import java.util.Optional;
 
 public class SequenceRetrievalAsyncService extends Controller implements SequencesAsyncSequenceType {
 

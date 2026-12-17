@@ -12,22 +12,22 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 })
 public class MsaOptionsImpl implements MsaOptions {
   @JsonProperty(
-      value = "aligner",
+      value = JsonField.ALIGNER,
       defaultValue = "clustalo"
   )
   private MsaAligner aligner;
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "clustal"
   )
   private MsaFormat format;
 
-  @JsonProperty("metadataUrl")
+  @JsonProperty(JsonField.METADATA_URL)
   private String metadataUrl;
 
   @JsonProperty(
-      value = "aligner",
+      value = JsonField.ALIGNER,
       defaultValue = "clustalo"
   )
   public MsaAligner getAligner() {
@@ -35,7 +35,7 @@ public class MsaOptionsImpl implements MsaOptions {
   }
 
   @JsonProperty(
-      value = "aligner",
+      value = JsonField.ALIGNER,
       defaultValue = "clustalo"
   )
   public void setAligner(MsaAligner aligner) {
@@ -43,7 +43,7 @@ public class MsaOptionsImpl implements MsaOptions {
   }
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "clustal"
   )
   public MsaFormat getFormat() {
@@ -51,19 +51,19 @@ public class MsaOptionsImpl implements MsaOptions {
   }
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "clustal"
   )
   public void setFormat(MsaFormat format) {
     this.format = format;
   }
 
-  @JsonProperty("metadataUrl")
+  @JsonProperty(JsonField.METADATA_URL)
   public String getMetadataUrl() {
     return this.metadataUrl;
   }
 
-  @JsonProperty("metadataUrl")
+  @JsonProperty(JsonField.METADATA_URL)
   public void setMetadataUrl(String metadataUrl) {
     this.metadataUrl = metadataUrl;
   }

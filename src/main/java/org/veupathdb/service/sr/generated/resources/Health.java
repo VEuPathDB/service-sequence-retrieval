@@ -10,17 +10,23 @@ import org.veupathdb.service.sr.generated.support.ResponseDelegate;
 
 @Path("/health")
 public interface Health {
+  String ROOT_PATH = "/health";
+
   @GET
   @Produces("application/json")
   GetHealthResponse getHealth();
 
   class GetHealthResponse extends ResponseDelegate {
-    private GetHealthResponse(Response response, Object entity) {
+    public GetHealthResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private GetHealthResponse(Response response) {
+    public GetHealthResponse(Response response) {
       super(response);
+    }
+
+    public GetHealthResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static GetHealthResponse respond200WithApplicationJson(HealthResponse entity) {

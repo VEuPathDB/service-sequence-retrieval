@@ -5,7 +5,6 @@ import jakarta.ws.rs.NotFoundException;
 import jakarta.ws.rs.WebApplicationException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.gusdb.fgputil.IoUtil;
 import org.gusdb.fgputil.Timer;
 import org.veupathdb.service.sr.SrtServiceOptions;
 import org.veupathdb.service.sr.generated.model.*;
@@ -20,8 +19,8 @@ import org.veupathdb.service.sr.util.EnumUtil;
 import org.veupathdb.service.sr.util.FeatureAdapter;
 
 import java.io.*;
+import java.net.URI;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -107,23 +106,26 @@ public class SequenceRetrievalService implements SequencesSequenceType {
     var fileFormat = EnumUtil.validate(fileFormatStr, SupportedFileFormat.values(), NotFoundException::new);
 
     Timer timer = new Timer();
-    LOG.info("Beginning input data fetch of submission type " + uploadMethod +
-        ", data type " + fileFormat + " to input data located at " +
-        (uploadMethod == UploadMethod.FILE ? file.getAbsoluteFile().toString() : url));
+    LOG.info(
+      "Beginning input data fetch of submission type {}, data type {} to input data located at {}",
+      uploadMethod,
+      fileFormat,
+      uploadMethod == UploadMethod.FILE ? file.getAbsoluteFile().toString() : url
+    );
     try (InputStream fileStream = switch (uploadMethod) {
       case FILE -> new FileInputStream(file);
-      case URL -> new URL(url).openStream();
+      case URL -> URI.create(url).toURL().openStream();
     }) {
-      LOG.info("Took " + timer.getElapsedStringAndRestart() + " to open stream to input data.");
+      LOG.info("Took {} to open stream to input data.", timer.getElapsedStringAndRestart());
       var features = switch (fileFormat) {
         case BED -> FeatureAdapter.readBed(fileStream, startOffset);
         case GFF3 -> FeatureAdapter.readGff3AndConvertToBed(fileStream);
       };
 
-      LOG.info("Took " + timer.getElapsedStringAndRestart() + " to read features from input data.");
+      LOG.info("Took {} to read features from input data.", timer.getElapsedStringAndRestart());
       var preparedResponse = ReferenceDAOFactory.get(sequenceType).validateAndPrepareResponse(features, deflineFormat, basesPerLine, NULL_PERCENT_ACTG);
 
-      LOG.info("Took " + timer.getElapsedStringAndRestart() + " to prepare to stream response.");
+      LOG.info("Took {} to prepare to stream response.", timer.getElapsedStringAndRestart());
       return PostSequencesBySequenceTypeAndFileFormatResponse.respond200WithTextXFasta(new StreamerWithLogging(preparedResponse.stream()));
 
     } catch (IOException e) {

@@ -13,66 +13,66 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
     "strand"
 })
 public class FeatureImpl implements Feature {
-  @JsonProperty("contig")
+  @JsonProperty(JsonField.CONTIG)
   private String contig;
 
-  @JsonProperty("start")
+  @JsonProperty(JsonField.START)
   private Integer start;
 
-  @JsonProperty("end")
+  @JsonProperty(JsonField.END)
   private Integer end;
 
-  @JsonProperty("query")
+  @JsonProperty(JsonField.QUERY)
   private String query;
 
   @JsonProperty(
-      value = "strand",
+      value = JsonField.STRAND,
       defaultValue = "NONE"
   )
   private Strand strand;
 
-  @JsonProperty("contig")
+  @JsonProperty(JsonField.CONTIG)
   public String getContig() {
     return this.contig;
   }
 
-  @JsonProperty("contig")
+  @JsonProperty(JsonField.CONTIG)
   public void setContig(String contig) {
     this.contig = contig;
   }
 
-  @JsonProperty("start")
+  @JsonProperty(JsonField.START)
   public Integer getStart() {
     return this.start;
   }
 
-  @JsonProperty("start")
+  @JsonProperty(JsonField.START)
   public void setStart(Integer start) {
     this.start = start;
   }
 
-  @JsonProperty("end")
+  @JsonProperty(JsonField.END)
   public Integer getEnd() {
     return this.end;
   }
 
-  @JsonProperty("end")
+  @JsonProperty(JsonField.END)
   public void setEnd(Integer end) {
     this.end = end;
   }
 
-  @JsonProperty("query")
+  @JsonProperty(JsonField.QUERY)
   public String getQuery() {
     return this.query;
   }
 
-  @JsonProperty("query")
+  @JsonProperty(JsonField.QUERY)
   public void setQuery(String query) {
     this.query = query;
   }
 
   @JsonProperty(
-      value = "strand",
+      value = JsonField.STRAND,
       defaultValue = "NONE"
   )
   public Strand getStrand() {
@@ -80,7 +80,7 @@ public class FeatureImpl implements Feature {
   }
 
   @JsonProperty(
-      value = "strand",
+      value = JsonField.STRAND,
       defaultValue = "NONE"
   )
   public void setStrand(Strand strand) {

@@ -17,6 +17,14 @@ import org.veupathdb.service.sr.generated.support.ResponseDelegate;
 
 @Path("/sequences/{sequenceType}")
 public interface SequencesSequenceType {
+  String ROOT_PATH = "/sequences/{sequenceType}";
+
+  String FILE_FORMAT_PATH = ROOT_PATH + "/{fileFormat}";
+
+  String SEQUENCE_TYPE_VAR = "{sequenceType}";
+
+  String FILE_FORMAT_VAR = "{fileFormat}";
+
   @POST
   @Produces({
       "text/html",
@@ -43,12 +51,16 @@ public interface SequencesSequenceType {
       SequencesSequenceTypeFileFormatPostMultipartFormData entity);
 
   class PostSequencesBySequenceTypeResponse extends ResponseDelegate {
-    private PostSequencesBySequenceTypeResponse(Response response, Object entity) {
+    public PostSequencesBySequenceTypeResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private PostSequencesBySequenceTypeResponse(Response response) {
+    public PostSequencesBySequenceTypeResponse(Response response) {
       super(response);
+    }
+
+    public PostSequencesBySequenceTypeResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static PostSequencesBySequenceTypeResponse respond200WithTextXFasta(
@@ -73,12 +85,16 @@ public interface SequencesSequenceType {
   }
 
   class PostSequencesBySequenceTypeAndFileFormatResponse extends ResponseDelegate {
-    private PostSequencesBySequenceTypeAndFileFormatResponse(Response response, Object entity) {
+    public PostSequencesBySequenceTypeAndFileFormatResponse(Response response, Object entity) {
       super(response, entity);
     }
 
-    private PostSequencesBySequenceTypeAndFileFormatResponse(Response response) {
+    public PostSequencesBySequenceTypeAndFileFormatResponse(Response response) {
       super(response);
+    }
+
+    public PostSequencesBySequenceTypeAndFileFormatResponse(ResponseDelegate response) {
+      super(response.delegate, response.entity);
     }
 
     public static PostSequencesBySequenceTypeAndFileFormatResponse respond200WithTextXFasta(

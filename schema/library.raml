@@ -7,35 +7,6 @@
 ################################################################################
 
 types:
-  DeflineFormat:
-    type: string
-    enum:
-      - QUERYONLY
-      - REGIONONLY
-      - QUERYANDREGION
-  Feature:
-    type: object
-    additionalProperties: false
-    properties:
-      contig: string
-      start: integer
-      end: integer
-      query?: string
-      strand?:
-        type: Strand
-        default: 'NONE'
-  GeneTreeFormat:
-    type: string
-    enum:
-      - newick
-  GeneTreeOptions:
-    type: object
-    additionalProperties: false
-    properties:
-      format?:
-        type: GeneTreeFormat
-        default: 'newick'
-  JobDataResponse: any
   JobResponse:
     type: object
     additionalProperties: false
@@ -58,6 +29,7 @@ types:
       finished?:
         description: Time the job finished. Absent if not yet finished.
         type: datetime
+  JobDataResponse: any
   JobStatus:
     type: string
     enum:
@@ -66,11 +38,39 @@ types:
       - complete
       - failed
       - expired
-  MsaAligner:
+  PlainTextFastaResponse: object
+  DeflineFormat:
     type: string
     enum:
-      - clustalo
-      - mafft
+      - QUERYONLY
+      - REGIONONLY
+      - QUERYANDREGION
+  Strand:
+    type: string
+    enum:
+      - POSITIVE
+      - NEGATIVE
+      - NONE
+  StartOffset:
+    type: string
+    enum:
+      - ZERO
+      - ONE
+  UploadMethod:
+    type: string
+    enum:
+      - file
+      - url
+  SupportedFileFormat:
+    type: string
+    enum:
+      - bed
+      - gff3
+  PostProcessType:
+    type: string
+    enum:
+      - MSA
+      - GENETREE
   MsaFormat:
     type: string
     enum:
@@ -82,6 +82,11 @@ types:
       - selex
       - stockholm
       - vienna
+  MsaAligner:
+    type: string
+    enum:
+      - clustalo
+      - mafft
   MsaOptions:
     type: object
     additionalProperties: false
@@ -109,12 +114,28 @@ types:
           Future implementation will display metadata as tooltips
           on sequence IDs in HTML output.
         type: string
-  PlainTextFastaResponse: object
-  PostProcessType:
+  GeneTreeFormat:
     type: string
     enum:
-      - MSA
-      - GENETREE
+      - newick
+  GeneTreeOptions:
+    type: object
+    additionalProperties: false
+    properties:
+      format?:
+        type: GeneTreeFormat
+        default: 'newick'
+  Feature:
+    type: object
+    additionalProperties: false
+    properties:
+      contig: string
+      start: integer
+      end: integer
+      query?: string
+      strand?:
+        type: Strand
+        default: 'NONE'
   SequencePostRequest:
     type: object
     additionalProperties: false
@@ -159,25 +180,4 @@ types:
       postProcess: PostProcessType
       msaOptions: MsaOptions
       geneTreeOptions: GeneTreeOptions
-  StartOffset:
-    type: string
-    enum:
-      - ZERO
-      - ONE
-  Strand:
-    type: string
-    enum:
-      - POSITIVE
-      - NEGATIVE
-      - NONE
-  SupportedFileFormat:
-    type: string
-    enum:
-      - bed
-      - gff3
-  UploadMethod:
-    type: string
-    enum:
-      - file
-      - url
 

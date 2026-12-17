@@ -1,7 +1,5 @@
 package org.veupathdb.service.sr;
 
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.veupathdb.lib.compute.platform.AsyncPlatform;
 import org.veupathdb.lib.compute.platform.config.*;
 import org.veupathdb.lib.container.jaxrs.config.Options;
@@ -10,16 +8,12 @@ import org.veupathdb.lib.container.jaxrs.server.Server;
 import org.veupathdb.service.sr.async.MyExecutorFactory;
 
 public class Main extends Server {
-
-  private static final Logger LOG = LogManager.getLogger(Main.class);
-
   private final SrtServiceOptions options = new SrtServiceOptions();
 
   private static SrtServiceOptions staticOptions;
 
   public static void main(String[] args) {
     var server = new Main();
-
 
     server.start(args);
   }
@@ -34,14 +28,7 @@ public class Main extends Server {
 
   @Override
   protected ContainerResources newResourceConfig(Options options) {
-    final var out =  new Resources(options);
-
-    // Enabled by default for debugging purposes, this should be removed when
-    // production ready.
-    out.property("jersey.config.server.tracing.type", "ALL")
-       .property("jersey.config.server.tracing.threshold", "VERBOSE");
-
-    return out;
+    return new Resources(options);
   }
 
   @Override

@@ -8,32 +8,32 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 )
 public interface MsaOptions {
   @JsonProperty(
-      value = "aligner",
+      value = JsonField.ALIGNER,
       defaultValue = "clustalo"
   )
   MsaAligner getAligner();
 
   @JsonProperty(
-      value = "aligner",
+      value = JsonField.ALIGNER,
       defaultValue = "clustalo"
   )
   void setAligner(MsaAligner aligner);
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "clustal"
   )
   MsaFormat getFormat();
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "clustal"
   )
   void setFormat(MsaFormat format);
 
-  @JsonProperty("metadataUrl")
+  @JsonProperty(JsonField.METADATA_URL)
   String getMetadataUrl();
 
-  @JsonProperty("metadataUrl")
+  @JsonProperty(JsonField.METADATA_URL)
   void setMetadataUrl(String metadataUrl);
 }

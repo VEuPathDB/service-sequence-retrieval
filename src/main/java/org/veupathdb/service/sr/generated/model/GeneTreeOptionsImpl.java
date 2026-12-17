@@ -8,13 +8,13 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 @JsonPropertyOrder("format")
 public class GeneTreeOptionsImpl implements GeneTreeOptions {
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "newick"
   )
   private GeneTreeFormat format;
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "newick"
   )
   public GeneTreeFormat getFormat() {
@@ -22,7 +22,7 @@ public class GeneTreeOptionsImpl implements GeneTreeOptions {
   }
 
   @JsonProperty(
-      value = "format",
+      value = JsonField.FORMAT,
       defaultValue = "newick"
   )
   public void setFormat(GeneTreeFormat format) {

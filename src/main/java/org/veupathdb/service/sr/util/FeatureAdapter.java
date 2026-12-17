@@ -1,22 +1,16 @@
 package org.veupathdb.service.sr.util;
 
-import htsjdk.samtools.util.Interval;
-
+import htsjdk.tribble.annotation.Strand;
 import htsjdk.tribble.bed.BEDCodec;
-import htsjdk.tribble.gff.Gff3Codec;
-
 import htsjdk.tribble.bed.BEDFeature;
 import htsjdk.tribble.bed.SimpleBEDFeature;
-import htsjdk.tribble.annotation.Strand;
+import htsjdk.tribble.gff.Gff3Codec;
 
-import java.util.stream.Collectors;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Scanner;
-import java.util.Collection;
-import java.io.InputStream;
 import java.io.IOException;
-import java.util.Optional;
+import java.io.InputStream;
+import java.util.*;
+import java.util.stream.Collectors;
+
 public class FeatureAdapter {
 
   public static List<BEDFeature> toBEDFeatures(List<org.veupathdb.service.sr.generated.model.Feature> features){
@@ -60,12 +54,12 @@ public class FeatureAdapter {
     return result;
   }
 
-  /* 
+  /*
    * Read gff3
    * differences to reading .bed:
    * Gff3Feature and BedFeature don't have getName in their common interface
    * also gff3 is not read line by line, but feature by feature
-  */ 
+  */
   public static List<BEDFeature> readGff3AndConvertToBed(InputStream in) {
     var codec = new Gff3Codec();
     var result = new ArrayList<BEDFeature>();

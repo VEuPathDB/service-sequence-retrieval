@@ -1,11 +1,8 @@
 package org.veupathdb.service.sr.response;
 
-import org.veupathdb.service.sr.generated.model.DeflineFormat;
-
-import java.lang.StringBuilder;
-
 import htsjdk.tribble.annotation.Strand;
 import htsjdk.tribble.bed.BEDFeature;
+import org.veupathdb.service.sr.generated.model.DeflineFormat;
 
 public class Deflines {
 

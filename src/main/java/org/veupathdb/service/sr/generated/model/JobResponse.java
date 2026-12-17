@@ -2,45 +2,45 @@ package org.veupathdb.service.sr.generated.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import java.util.Date;
+import java.time.OffsetDateTime;
 
 @JsonDeserialize(
     as = JobResponseImpl.class
 )
 public interface JobResponse {
-  @JsonProperty("jobID")
+  @JsonProperty(JsonField.JOB_ID)
   String getJobID();
 
-  @JsonProperty("jobID")
+  @JsonProperty(JsonField.JOB_ID)
   void setJobID(String jobID);
 
-  @JsonProperty("status")
+  @JsonProperty(JsonField.STATUS)
   JobStatus getStatus();
 
-  @JsonProperty("status")
+  @JsonProperty(JsonField.STATUS)
   void setStatus(JobStatus status);
 
-  @JsonProperty("queuePosition")
+  @JsonProperty(JsonField.QUEUE_POSITION)
   Integer getQueuePosition();
 
-  @JsonProperty("queuePosition")
+  @JsonProperty(JsonField.QUEUE_POSITION)
   void setQueuePosition(Integer queuePosition);
 
-  @JsonProperty("created")
-  Date getCreated();
+  @JsonProperty(JsonField.CREATED)
+  OffsetDateTime getCreated();
 
-  @JsonProperty("created")
-  void setCreated(Date created);
+  @JsonProperty(JsonField.CREATED)
+  void setCreated(OffsetDateTime created);
 
-  @JsonProperty("started")
-  Date getStarted();
+  @JsonProperty(JsonField.STARTED)
+  OffsetDateTime getStarted();
 
-  @JsonProperty("started")
-  void setStarted(Date started);
+  @JsonProperty(JsonField.STARTED)
+  void setStarted(OffsetDateTime started);
 
-  @JsonProperty("finished")
-  Date getFinished();
+  @JsonProperty(JsonField.FINISHED)
+  OffsetDateTime getFinished();
 
-  @JsonProperty("finished")
-  void setFinished(Date finished);
+  @JsonProperty(JsonField.FINISHED)
+  void setFinished(OffsetDateTime finished);
 }

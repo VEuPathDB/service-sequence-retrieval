@@ -1,29 +1,23 @@
 package org.veupathdb.service.sr.reference;
 
-import java.util.List;
-
+import htsjdk.samtools.reference.FastaSequenceIndexEntry;
 import htsjdk.samtools.reference.IndexedFastaSequenceFile;
 import htsjdk.tribble.bed.BEDFeature;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.sqlite.SQLiteConfig;
+import org.sqlite.SQLiteDataSource;
 import org.veupathdb.service.sr.generated.model.DeflineFormat;
 import org.veupathdb.service.sr.response.StreamSequences;
 
-import java.util.function.Function;
-import java.io.OutputStream;
+import java.io.IOException;
 import java.nio.file.Path;
-
-import org.sqlite.SQLiteDataSource;
-import org.sqlite.SQLiteConfig;
-
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.PreparedStatement;
-
-import htsjdk.samtools.reference.FastaSequenceIndexEntry;
-
+import java.util.List;
 import java.util.Properties;
-import java.io.IOException;
+import java.util.function.Function;
 
 /*
  * Provides data access to sequences

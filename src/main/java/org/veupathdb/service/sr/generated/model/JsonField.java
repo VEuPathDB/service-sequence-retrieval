@@ -1,0 +1,41 @@
+package org.veupathdb.service.sr.generated.model;
+
+public final class JsonField {
+  public static final String ALIGNER = "aligner";
+  public static final String BASES_PER_LINE = "basesPerLine";
+  public static final String CONTIG = "contig";
+  public static final String CREATED = "created";
+  public static final String DEFLINE_FORMAT = "deflineFormat";
+  public static final String DEPENDENCIES = "dependencies";
+  public static final String END = "end";
+  public static final String ERRORS = "errors";
+  public static final String FEATURES = "features";
+  public static final String FEATURES_STR = "featuresStr";
+  public static final String FEATURES_URL = "featuresUrl";
+  public static final String FILE = "file";
+  public static final String FILE_FORMAT = "fileFormat";
+  public static final String FINISHED = "finished";
+  public static final String FORMAT = "format";
+  public static final String GENE_TREE_OPTIONS = "geneTreeOptions";
+  public static final String INFO = "info";
+  public static final String JOB_ID = "jobID";
+  public static final String MESSAGE = "message";
+  public static final String METADATA_URL = "metadataUrl";
+  public static final String MSA_OPTIONS = "msaOptions";
+  public static final String NAME = "name";
+  public static final String ONLINE = "online";
+  public static final String PERCENT_ACTG = "percentActg";
+  public static final String POST_PROCESS = "postProcess";
+  public static final String QUERY = "query";
+  public static final String QUEUE_POSITION = "queuePosition";
+  public static final String REACHABLE = "reachable";
+  public static final String REQUEST_ID = "requestId";
+  public static final String SEQUENCE_TYPE = "sequenceType";
+  public static final String START = "start";
+  public static final String START_OFFSET = "startOffset";
+  public static final String STARTED = "started";
+  public static final String STATUS = "status";
+  public static final String STRAND = "strand";
+  public static final String UPLOAD_METHOD = "uploadMethod";
+  public static final String URL = "url";
+}
