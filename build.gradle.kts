@@ -1,5 +1,3 @@
-import org.veupathdb.lib.gradle.container.util.Logger.Level
-
 plugins {
   java
   alias(libs.plugins.shadow)
@@ -72,4 +70,5 @@ dependencies {
   // Unit Testing
   testImplementation(libs.bundles.testing)
   testRuntimeOnly(libs.test.junit.engine)
+  testRuntimeOnly(libs.test.junit.launcher)
 }
